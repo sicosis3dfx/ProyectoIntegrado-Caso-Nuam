@@ -36,6 +36,8 @@ Se cubrieron de forma integral:
 | `CP-10` | **CU-07: Control de Acceso Exclusivo a Administración de Usuarios** | Admin: HTTP 200 | Operador: HTTP 403 | Admin: HTTP 200 | Operador: HTTP 403 | 10.36 ms | Segregación confirmada | **`APROBADO`** |
 | `CP-11` | **Benchmark de Estrés: Ingesta de Lote Masivo (25 Certificados)** | HTTP 201 Created con Latencia < 2000 ms | HTTP 201 procesado en 860.34 ms | 860.34 ms | 0 errores (Procesamiento transaccional óptimo) | **`APROBADO`** |
 
+> **Interpretación de las latencias:** Los tiempos de la tabla son mediciones observadas en la ejecución indicada y no valores fijos ni una garantía de respuesta para todas las situaciones. Pueden variar según el caso probado, el tamaño de la carga, el entorno de ejecución, el estado del servicio y la carga del servidor y de la base de datos. Para comparar resultados, se debe repetir el mismo caso en condiciones equivalentes. Las mediciones de corridas locales con Django y SQLite no incluyen latencia de red ni arranque en frío de Render, por lo que no son directamente comparables con mediciones en la nube.
+
 ### Métricas Consolidadas del Protocolo
 - **Total Casos de Prueba Ejecutados:** 11
 - **Casos Aprobados Exitosamente:** 11 (100.0%)

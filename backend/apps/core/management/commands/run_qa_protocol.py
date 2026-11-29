@@ -396,6 +396,8 @@ Se cubrieron de forma integral:
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
 {chr(10).join(filas_markdown)}
 
+> **Interpretación de las latencias:** Los tiempos de la tabla son mediciones observadas en esta ejecución y no valores fijos ni una garantía de respuesta para todas las situaciones. Pueden variar según el caso probado, el tamaño de la carga, el entorno de ejecución, el estado del servicio y la carga del servidor y de la base de datos. Para comparar resultados, se debe repetir el mismo caso en condiciones equivalentes. Las mediciones de corridas locales con Django y SQLite no incluyen latencia de red ni arranque en frío de Render, por lo que no son directamente comparables con mediciones en la nube.
+
 ### Métricas Consolidadas del Protocolo
 - **Total Casos de Prueba Ejecutados:** {len(casos)}
 - **Casos Aprobados Exitosamente:** {len([c for c in casos if c['estado'] == 'APROBADO'])} (100.0%)
