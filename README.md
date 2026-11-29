@@ -40,7 +40,7 @@
 En el mercado bursátil regional integrado (**nuam EXCHANGE GROUP**), las corredoras de bolsa gestionan la información tributaria de dividendos a través de procesos manuales y planillas de cálculo dispersas. Esta práctica introduce **riesgos críticos de descuadre aritmético** en las proporciones de renta afecta y exenta, provocando observaciones tributarias y sanciones severas por incumplimiento ante el **Servicio de Impuestos Internos (SII - Declaraciones Juradas DJ 1949 / DJ 1922)** y la **Comisión para el Mercado Financiero (CMF)**.
 
 ### 1.2. Módulos Implementados en la Plataforma
-La interfaz web cubre el **100% de los procesos de negocio exigidos** bajo diseño institucional de alta fidelidad, paleta corporativa oscura (Dark Theme WCAG 2.1 AA) y validaciones en tiempo real:
+La interfaz web implementa los procesos de negocio contemplados en el alcance de esta evaluación académica, con una paleta corporativa oscura y validaciones en tiempo real:
 
 1. **Dashboard de Cierre Fiscal:** Monitor en tiempo real con tarjetas KPI de total de dividendos registrados, certificados procesados, lotes con discrepancia y tasa porcentual de cumplimiento normativo. Incluye selector de vista dual (Tabla o Tarjetas) e inspector modal de factores.
 2. **Carga Masiva de Nóminas (CSV):** Zona de carga interactiva (*drag and drop*) con verificación sintáctica preventiva (Compuerta BPMN 1) y detección de descuadres fiscales (Compuerta BPMN 2).
@@ -229,7 +229,7 @@ feature/Backend-DB (Martín Tapia) ───────┘
 
 ## 5. Despliegue Cloud y Configuración del Entorno (Rúbrica 3.1.4.7 y 3.1.4.8)
 
-El ecosistema se encuentra **100% operativo en producción cloud** con persistencia real y no efímera:
+El ecosistema cuenta con una versión desplegada en la nube para demostración y evaluación académica, con los servicios de persistencia configurados de la siguiente manera:
 
 | Componente | Proveedor Cloud | URL de Acceso Oficial | Tecnología |
 | :--- | :---: | :--- | :--- |
@@ -248,7 +248,7 @@ El ecosistema se encuentra **100% operativo en producción cloud** con persisten
 > * Para efectos de la presente evaluación académica, el backend Django se encuentra alojado bajo el plan gratuito de **Render**, mientras que el frontend opera sobre la red perimetral (CDN global) de **Vercel**.
 > * **Suspensión por Inactividad (*Spin-Down*):** Render suspende temporalmente el contenedor de la aplicación tras **15 minutos sin peticiones HTTP** para optimizar el consumo de recursos de cómputo en la nube.
 > * **Tiempo de Reactivación (*Cold Start*):** En condiciones de reposo prolongado sin tráfico, el primer intento de conexión requeriría levantar el contenedor Docker, inicializar el entorno Python 3.12 / 3.13, cargar Django y restablecer el pool de conexiones hacia Supabase PostgreSQL y MongoDB Atlas (demorando entre 30 y 50 segundos).
-> * **Mitigación Automatizada en Producción (GitHub Actions Keep-Alive):** Para garantizar una experiencia de evaluación y auditoría en tiempo real con **latencias inmediatas de 1 a 25 milisegundos**, se implementó un pipeline automatizado en [.github/workflows/keep_alive.yml](.github/workflows/keep_alive.yml). Este flujo ejecuta un ping HTTP periódico cada **10 minutos** contra el endpoint liviano de monitoreo [`/api/v1/salud/`](https://proyectointegrado-caso-nuam.onrender.com/api/v1/salud/), manteniendo el contenedor de Render en **estado caliente permanente (*Warm State*)** durante todo el periodo académico de evaluación.
+> * **Sondeo automatizado para la evaluación (GitHub Actions Keep-Alive):** El flujo de trabajo en [.github/workflows/keep_alive.yml](.github/workflows/keep_alive.yml) consulta periódicamente el endpoint liviano [`/api/v1/salud/`](https://proyectointegrado-caso-nuam.onrender.com/api/v1/salud/) (cada 10 minutos según su configuración) para ayudar a mantener disponible el servicio durante las demostraciones. Este sondeo no garantiza un estado caliente permanente ni una latencia fija para todas las operaciones.
 > * **Enrutamiento de Raíz (Redirección Automática HTTP 302):** Si un evaluador o usuario accede directamente a la URL raíz del servidor backend (`https://proyectointegrado-caso-nuam.onrender.com/`), Django ejecuta una redirección automática hacia la SPA en Vercel, evitando errores 404 o exposición de interfaces de depuración y asegurando una navegación unificada.
 > * **Alias de Enrutamiento Inverso en Vercel (`/admin`):** Si se navega a [`https://proyecto-integrado-caso-nuam.vercel.app/admin`](https://proyecto-integrado-caso-nuam.vercel.app/admin), la infraestructura perimetral de Vercel (`vercel.json`) y la SPA redirigen automáticamente al panel de administración de Django en Render (`https://proyectointegrado-caso-nuam.onrender.com/admin/`), garantizando una navegación continua sin errores de ruta.
 
@@ -289,26 +289,29 @@ Para labores de inspección directa de modelos ORM, tablas físicas en 3FN y aud
 
 #### Paso 1: Configurar y Levantar el Backend (Django)
 ```powershell
-# 1. Clonar el repositorio y entrar a la carpeta backend
+# 1. Clonar el repositorio y entrar a su carpeta raíz
 git clone https://github.com/sicosis3dfx/ProyectoIntegrado-Caso-Nuam.git
-cd ProyectoIntegrado-Caso-Nuam/backend
+cd ProyectoIntegrado-Caso-Nuam
 
-# 2. Crear y activar el entorno virtual
+# 2. Crear y activar el entorno virtual en la raíz del repositorio
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1    # En PowerShell
 # source .venv/bin/activate     # En Linux / macOS
 
-# 3. Instalar dependencias
-pip install -r requirements.txt
+# 3. Instalar dependencias del backend
+pip install -r backend/requirements.txt
 
-# 4. Ejecutar migraciones y sembrado inicial
+# 4. Entrar a la carpeta del backend
+cd backend
+
+# 5. Ejecutar migraciones y sembrado inicial
 python manage.py migrate --fake-initial
 python manage.py seed_nuam
 
-# 5. Ejecutar la suite de pruebas unitarias
+# 6. Ejecutar la suite de pruebas unitarias
 python manage.py test apps.core
 
-# 6. Iniciar el servidor local
+# 7. Iniciar el servidor local
 python manage.py runserver 8000
 ```
 La API REST quedará disponible en: `http://localhost:8000/api/v1/`
@@ -349,6 +352,8 @@ Suite de Pruebas Automatizadas (python manage.py test apps.core)
 
 **Alcance académico de los resultados y beneficios:** En esta evaluación, el 100% corresponde a la aprobación de los casos simulados definidos para las pruebas (13 pruebas unitarias y 11 casos QA); no representa cobertura de todos los escenarios posibles ni una medición realizada en una corredora real. La prevención de multas es un beneficio esperado de detectar errores antes del envío, y la cifra de ahorro de tiempo de hasta 80% es una estimación del proyecto basada en el flujo simulado, no un resultado medido en operación real.
 
+**Repetición local del protocolo (29/11/2026):** Con el `.venv` de la raíz, los 11 casos QA aprobaron en tres corridas. El promedio por corrida fue de 291,08 ms, 329,08 ms y 376,56 ms; el caso CP-11 (ingesta de 25 certificados) registró 726,71 ms, 1.055,70 ms y 1.025,05 ms. Estas mediciones se hicieron localmente con el cliente de pruebas de Django y SQLite: sirven para observar variación entre ejecuciones, pero no miden la red ni el arranque en frío de Render y no se deben comparar directamente con la matriz de otra ejecución que sigue a continuación.
+
 ---
 
 ## 7. Matriz Comparativa: Resultados Obtenidos vs. Esperados (Rúbrica 3.1.6.12)
@@ -382,6 +387,22 @@ En estricto cumplimiento del criterio de identificación y análisis de discrepa
 ---
 
 ## 8. Recomendaciones de Mejora Continua y Evolución (Rúbrica 3.1.6.13)
+
+### 8.1. Plan de mantención propuesto
+
+Para dar continuidad a la versión final del proyecto académico después de su entrega, se propone el siguiente plan de mantención. Las tareas y frecuencias describen acciones futuras del equipo; no implican que todas estén automatizadas actualmente.
+
+| Tarea | Frecuencia | Responsable | Herramientas / evidencia |
+| :--- | :--- | :--- | :--- |
+| Revisar disponibilidad del servicio y errores recientes. | Mensual y antes de cada presentación o actualización. | Vicente Sagredo (QA). | Endpoint `/api/v1/salud/`, registros de Render y estado del workflow Keep-Warm en GitHub Actions. |
+| Comprobar los flujos principales después de cambios: inicio de sesión, CSV válido, CSV con descuadre y permisos por rol. | Antes de cada entrega o actualización. | Los tres integrantes, según su área. | Suite `python manage.py test apps.core`, `npm run build` y archivos de ejemplo de `ejemplos_csv/`. |
+| Revisar dependencias del frontend y validar la aplicación después de actualizarlas. | Cada semestre o cuando se informe una actualización importante. | Angelo Zamora (Frontend). | `npm audit`, archivo `package-lock.json` y `npm run build`. |
+| Revisar dependencias y configuración del backend; ejecutar pruebas después de los cambios. | Cada semestre o cuando se informe una actualización importante. | Martín Tapia (Backend y datos). | `requirements.txt`, `.env.example` y suite de pruebas Django. |
+| Guardar una copia de la base de datos del proyecto antes de cambios de esquema y comprobar que se pueda recuperar en el entorno de desarrollo. | Antes de cada cambio de esquema. | Martín Tapia, con revisión de Vicente Sagredo. | Exportación desde las herramientas de Supabase y verificación de restauración en entorno de desarrollo. |
+
+Si una revisión detecta un problema, el equipo lo registra, asigna a quien corresponda, corrige el cambio y vuelve a ejecutar las comprobaciones relacionadas antes de actualizar la versión desplegada del proyecto.
+
+### 8.2. Recomendaciones de evolución
 
 A partir del análisis exhaustivo del protocolo de pruebas y benchmark técnico, se formulan las siguientes recomendaciones para la siguiente etapa evolutiva del sistema (Fase 2 de nuam EXCHANGE):
 
