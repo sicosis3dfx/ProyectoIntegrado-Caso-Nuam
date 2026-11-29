@@ -31,8 +31,10 @@ Comando de ejecución de la suite automatizada:
 ```bash
 python manage.py test apps.core
 ```
-* **Estado:** 12 de 12 pruebas unitarias aprobadas (**100% OK**).
+* **Estado:** 13 de 13 pruebas unitarias aprobadas (**100% OK**).
 * **Casos cubiertos:** Autenticación MFA, errores sintácticos CSV, discrepancias de cuadre fiscal, consultas multianuales, segregación de cierre de lotes, inmutabilidad SHA-256, detección de manipulación y benchmark de latencia concurrente.
+
+**Alcance de los resultados:** El 100% se refiere a los casos simulados incluidos en esta evaluación. La prevención de multas y el ahorro de tiempo son beneficios esperados en el escenario académico; no son mediciones realizadas en una corredora real.
 
 ---
 

@@ -347,6 +347,8 @@ Suite de Pruebas Automatizadas (python manage.py test apps.core)
 * **13 de 13 Pruebas Unitarias Aprobadas (100% OK):** Ejecutadas en `~13s` sin fallos (incluye las 12 pruebas de casos de uso + prueba unitaria de disponibilidad Keep-Warm `/api/v1/salud/`).
 * **11 de 11 Casos del Protocolo QA Aprobados (100% OK):** Detallados con captura de latencia y código de estado.
 
+**Alcance académico de los resultados y beneficios:** En esta evaluación, el 100% corresponde a la aprobación de los casos simulados definidos para las pruebas (13 pruebas unitarias y 11 casos QA); no representa cobertura de todos los escenarios posibles ni una medición realizada en una corredora real. La prevención de multas es un beneficio esperado de detectar errores antes del envío, y la cifra de ahorro de tiempo de hasta 80% es una estimación del proyecto basada en el flujo simulado, no un resultado medido en operación real.
+
 ---
 
 ## 7. Matriz Comparativa: Resultados Obtenidos vs. Esperados (Rúbrica 3.1.6.12)
